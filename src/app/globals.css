@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+ * Kiln Studio design tokens.
+ * Warm graphite surfaces (not blue-black), one ember accent used sparingly,
+ * mono type for anything that is data (timecodes, sizes, counts).
+ */
+@theme {
+  --color-ink-950: #0e0d0c;
+  --color-ink-900: #151413;
+  --color-ink-850: #1b1a18;
+  --color-ink-800: #22201e;
+  --color-ink-700: #2d2a27;
+  --color-ink-600: #3a3632;
+  --color-ink-500: #57514b;
+  --color-ink-400: #7d766e;
+  --color-ink-300: #a39b92;
+  --color-ink-200: #c9c2b9;
+  --color-ink-100: #ebe6df;
+  --color-ink-50: #f7f4ef;
+
+  --color-ember-300: #ffb48a;
+  --color-ember-400: #ff8f5a;
+  --color-ember-500: #f2703a;
+  --color-ember-600: #d4562a;
+  --color-ember-900: #3a1c10;
+
+  --color-sage-400: #8fbf9a;
+  --color-sage-900: #17261b;
+  --color-azure-400: #86b3e0;
+  --color-azure-900: #142131;
+  --color-amber-400: #e6c068;
+  --color-amber-900: #2e2410;
+  --color-rose-400: #e88a8a;
+  --color-rose-900: #321617;
+
+  --font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-instrument-serif), Georgia, serif;
+
+  --radius-panel: 14px;
+  --shadow-panel: 0 1px 0 0 rgb(255 255 255 / 0.03) inset, 0 12px 32px -16px rgb(0 0 0 / 0.6);
+}
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+}
+
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "cv11";
+}
+
+::selection {
+  background: color-mix(in oklab, var(--color-ember-500) 45%, transparent);
+}
+
+/* Quiet scrollbars that match the surfaces */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-ink-600) transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ember-400);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+dialog::backdrop {
+  background: rgb(8 7 6 / 0.72);
+  backdrop-filter: blur(3px);
+}
+
+/* Faint film-grain texture used on hero surfaces */
+.grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Checkerboard behind transparent images */
+.checker {
+  background-color: var(--color-ink-850);
+  background-image:
+    linear-gradient(45deg, var(--color-ink-800) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--color-ink-800) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--color-ink-800) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--color-ink-800) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
